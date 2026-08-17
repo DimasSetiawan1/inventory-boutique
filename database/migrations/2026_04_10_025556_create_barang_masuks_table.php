@@ -8,37 +8,25 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::table('barang_masuk', function (Blueprint $table) {
-
-            if (!Schema::hasColumn('barang_masuk', 'sisa_stok')) {
-                $table->integer('sisa_stok')->default(0)->after('jumlah');
-            }
-
-            if (!Schema::hasColumn('barang_masuk', 'supplier')) {
-                $table->string('supplier')->nullable()->after('total_harga');
-            }
-
-            if (!Schema::hasColumn('barang_masuk', 'harga_beli')) {
-                $table->decimal('harga_beli',15,2)->default(0)->after('satuan');
-            }
-
-            if (!Schema::hasColumn('barang_masuk', 'tanggal_masuk')) {
-                $table->date('tanggal_masuk')->after('supplier');
-            }
+        Schema::create('barang_masuk', function (Blueprint $table) {
+            $table->id();
+            $table->string('no_transaksi')->nullable();
+            $table->string('kategori')->nullable();
+            $table->string('nama_barang');
+            $table->integer('jumlah')->default(0);
+            $table->integer('sisa_stok')->default(0);
+            $table->string('satuan')->default('pcs');
+            $table->decimal('harga_beli', 15, 2)->default(0);
+            $table->decimal('total_harga', 15, 2)->default(0);
+            $table->string('supplier')->nullable();
+            $table->date('tanggal_masuk');
+            $table->text('keterangan')->nullable();
+            $table->timestamps();
         });
     }
 
     public function down()
     {
-        Schema::table('barang_masuk', function (Blueprint $table) {
-
-            $table->dropColumn([
-                'sisa_stok',
-                'supplier',
-                'harga_beli',
-                'tanggal_masuk'
-            ]);
-
-        });
+        Schema::dropIfExists('barang_masuk');
     }
 };
