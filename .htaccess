@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Security: Block direct access to sensitive files
+    RewriteRule ^\.env$ - [F,L,NC]
+    RewriteRule ^\.git - [F,L,NC]
+    RewriteRule ^composer\.(json|lock)$ - [F,L,NC]
+    RewriteRule ^package(-lock)?\.json$ - [F,L,NC]
+    RewriteRule ^\.htaccess$ - [F,L,NC]
+    RewriteRule ^database_inventory_boutique\.sql$ - [F,L,NC]
+
+    # 2. Forward all web traffic to public folder
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
